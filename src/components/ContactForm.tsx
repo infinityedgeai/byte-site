@@ -1,28 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import * as Form from "@radix-ui/react-form";
 
-export default function ContactForm() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+type Status = "idle" | "submitting" | "success" | "error";
 
-    // TODO: implement form submission
-    new FormData(e.currentTarget);
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("submitting");
+
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+      company: formData.get("company"), // honeypot — always empty for real users
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error("Request failed");
+
+      setStatus("success");
+      e.currentTarget.reset();
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <section
-      id="contact"
-      className="h-screen flex flex-col items-center justify-center snap-start px-4 bg-background text-foreground"
-    >
+    <section className="h-screen flex flex-col items-center justify-center snap-start px-4 bg-background text-foreground">
       <h1 className="font-mono text-2xl font-bold mb-6 text-center">
-        Tell us where the reporting or admin bottleneck is.
+        Reach out to us with your next <span className="text-secondary">big idea</span>
       </h1>
-      <Form.Root
-        onSubmit={handleSubmit}
-        className="w-full max-w-3xl p-6"
-      >
+      <Form.Root onSubmit={handleSubmit} className="w-full max-w-3xl p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <Form.Field name="name">
@@ -94,15 +113,34 @@ export default function ContactForm() {
           </Form.Field>
         </div>
 
-        <div className="mt-6 flex justify-end">
+        {/* Honeypot field — hidden from real users, bots tend to fill every input */}
+        <div className="hidden" aria-hidden="true">
+          <label>
+            Company
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
+        <div className="mt-6 flex flex-col items-end gap-2">
           <Form.Submit asChild>
             <button
               type="submit"
-              className="w-full md:w-auto px-8 rounded-lg bg-secondary py-2 text-background font-medium hover:bg-secondary/80 transition-colors"
+              disabled={status === "submitting"}
+              className="w-full md:w-auto px-8 rounded-lg bg-primary py-2 text-background font-medium hover:bg-primary/80 transition-colors disabled:opacity-50"
             >
-              Send details
+              {status === "submitting" ? "Sending..." : "Send Message"}
             </button>
           </Form.Submit>
+          {status === "success" && (
+            <p className="text-sm text-primary font-medium">
+              Thanks — we&apos;ll be in touch shortly.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-sm text-secondary font-medium">
+              Something went wrong. Please try again or email us directly.
+            </p>
+          )}
         </div>
       </Form.Root>
     </section>
