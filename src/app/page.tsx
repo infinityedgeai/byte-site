@@ -45,7 +45,7 @@ export default function Home() {
 
       const words = getWords();
       if (words.length) {
-        gsap.set(words, { autoAlpha: 0, yPercent: prefersReduced ? 0 : 110 });
+        gsap.set(words, { autoAlpha: 0, yPercent: prefersReduced ? 0 : 40 });
       }
       if (ctaRef.current) {
         gsap.set(ctaRef.current, { autoAlpha: 0, y: prefersReduced ? 0 : 16 });

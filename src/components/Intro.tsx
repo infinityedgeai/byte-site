@@ -128,9 +128,7 @@ export default function Intro({
             >
               {HEADLINE.split(" ").map((word, i) => (
                 <React.Fragment key={`${word}-${i}`}>
-                  <span className="inline-block overflow-hidden align-bottom pb-[0.1em]">
-                    <span className="h1-word inline-block">{word}</span>
-                  </span>{" "}
+                  <span className="h1-word inline-block">{word}</span>{" "}
                 </React.Fragment>
               ))}
             </h1>
