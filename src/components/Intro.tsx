@@ -113,7 +113,7 @@ export default function Intro({
 
           <ul
             ref={listRef}
-            className="font-mono list-inside text-sm/6 text-center sm:text-left max-w-3xl mx-auto sm:mx-0"
+            className="font-mono list-inside text-sm/6 text-center max-w-3xl mx-auto"
           >
             <li
               ref={typingRef}
@@ -122,7 +122,7 @@ export default function Intro({
             />
           </ul>
 
-          <div className="mt-8 max-w-3xl">
+          <div className="mt-8 max-w-3xl mx-auto text-center">
             <h1
               ref={headlineRef}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.06em] leading-[0.95] text-foreground"
@@ -133,7 +133,7 @@ export default function Intro({
                 </React.Fragment>
               ))}
             </h1>
-            <div ref={ctaRef} className="mt-8 flex flex-wrap items-center gap-4">
+            <div ref={ctaRef} className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="#contact"
                 className="inline-block px-6 py-3 bg-primary text-background font-semibold rounded-lg hover:bg-primary/80 transition-colors"

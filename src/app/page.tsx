@@ -29,56 +29,13 @@ export default function Home() {
 
     let mainCtx: gsap.Context | null = null;
 
-    const getWords = () =>
-      headlineRef.current
-        ? Array.from(
-            headlineRef.current.querySelectorAll<HTMLElement>(".h1-word")
-          )
-        : [];
-
     const preHideCtx = gsap.context(() => {
       if (listRef.current) {
         const items = Array.from(listRef.current.children) as HTMLElement[];
         gsap.set(items, { autoAlpha: 0, y: prefersReduced ? 0 : 30 });
       }
       if (typingRef.current) typingRef.current.textContent = "";
-
-      const words = getWords();
-      if (words.length) {
-        gsap.set(words, { autoAlpha: 0, yPercent: prefersReduced ? 0 : 40 });
-      }
-      if (ctaRef.current) {
-        gsap.set(ctaRef.current, { autoAlpha: 0, y: prefersReduced ? 0 : 16 });
-      }
     });
-
-    const revealHeadline = () => {
-      const words = getWords();
-      const tl = gsap.timeline();
-
-      if (words.length) {
-        tl.to(words, {
-          autoAlpha: 1,
-          yPercent: 0,
-          duration: D(0.7),
-          stagger: D(0.07),
-          ease: "power3.out",
-        });
-      }
-
-      if (ctaRef.current) {
-        tl.to(
-          ctaRef.current,
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: D(0.6),
-            ease: "power2.out",
-          },
-          words.length ? ">-0.2" : 0
-        );
-      }
-    };
 
     const startMain = () => {
       if (mainCtx) return;
@@ -101,10 +58,7 @@ export default function Home() {
               "Automation for UK renewable asset managers and O&M teams: reporting, monitoring and admin handled in minutes, not days.",
             duration: D(1.5),
             ease: "none",
-            onComplete: revealHeadline,
           });
-        } else {
-          revealHeadline();
         }
       }, [typingRef, listRef, headlineRef, ctaRef]);
     };
