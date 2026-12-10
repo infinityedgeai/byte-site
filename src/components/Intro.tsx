@@ -103,7 +103,7 @@ export default function Intro({
                 >
                   <Icon className={`w-10 h-10 md:w-12 md:h-12 ${iconColor}`} aria-hidden="true" />
                 </div>
-                <span className="font-mono mt-3 text-sm font-semibold text-foreground/90 text-center">
+                <span className="font-mono mt-3 text-lg font-semibold text-foreground/90 text-center">
                   {label}
                 </span>
               </div>

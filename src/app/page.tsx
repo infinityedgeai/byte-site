@@ -98,7 +98,7 @@ export default function Home() {
         if (typingRef.current) {
           gsap.to(typingRef.current, {
             text:
-              "AI automation for UK renewable asset managers and O&M teams — reporting, monitoring and admin handled in minutes, not days.",
+              "Automation for UK renewable asset managers and O&M teams: reporting, monitoring and admin handled in minutes, not days.",
             duration: D(3.5),
             ease: "none",
             onComplete: revealHeadline,
@@ -154,7 +154,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="w-full overflow-y-auto snap-y snap-mandatory h-[calc(100vh-5rem)]">
+    <div id="home-scroll" className="w-full overflow-y-auto snap-y snap-mandatory h-[calc(100vh-5rem)]">
       <Intro
         bubblesRootRef={bubblesRootRef}
         listRef={listRef}
