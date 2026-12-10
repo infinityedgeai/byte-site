@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { TextPlugin } from "gsap/dist/TextPlugin";
 import Intro from "@/components/Intro";
@@ -151,6 +151,13 @@ export default function Home() {
       if (mainCtx) mainCtx.revert();
       preHideCtx.revert();
     };
+  }, []);
+
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+    return () => clearTimeout(t);
   }, []);
 
   return (
