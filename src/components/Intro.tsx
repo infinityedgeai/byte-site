@@ -116,7 +116,7 @@ export default function Intro({
           >
             <li
               ref={typingRef}
-              className="font-sans mb-2 tracking-[-.01em] relative after:content-[''] after:inline-block after:w-[1px] after:h-[1em] after:align-[-0.2em] after:ml-1 after:bg-current after:animate-pulse"
+              className="font-mono text-lg mb-2 tracking-[-.01em] relative after:content-[''] after:inline-block after:w-[1px] after:h-[1em] after:align-[-0.2em] after:ml-1 after:bg-current after:animate-pulse"
               style={{ whiteSpace: "pre-wrap" }}
             />
           </ul>

@@ -25,7 +25,7 @@ export default function Home() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const D = (v: number) => (prefersReduced ? 0 : v);
-    const STAG = prefersReduced ? 0 : 0.22;
+    const STAG = prefersReduced ? 0 : 0.15;
 
     let mainCtx: gsap.Context | null = null;
 
@@ -99,7 +99,7 @@ export default function Home() {
           gsap.to(typingRef.current, {
             text:
               "Automation for UK renewable asset managers and O&M teams: reporting, monitoring and admin handled in minutes, not days.",
-            duration: D(3.5),
+            duration: D(1.5),
             ease: "none",
             onComplete: revealHeadline,
           });
@@ -136,7 +136,7 @@ export default function Home() {
         return ax - bx;
       });
 
-      gsap.timeline({ onComplete: startMain }).to(byX, {
+      gsap.timeline().to(byX, {
         autoAlpha: 1,
         x: 0,
         scale: 1,
@@ -144,6 +144,8 @@ export default function Home() {
         ease: "power2.out",
         stagger: STAG,
       });
+
+      startMain();
     }, bubblesRootRef);
 
     return () => {
