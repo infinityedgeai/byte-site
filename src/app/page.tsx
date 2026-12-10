@@ -14,7 +14,8 @@ export default function Home() {
   const bubblesRootRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);
   const typingRef = useRef<HTMLLIElement | null>(null);
-  const loopRef = useRef<HTMLLIElement | null>(null);
+  const headlineRef = useRef<HTMLHeadingElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
     if (typeof window === "undefined") return;
@@ -28,59 +29,61 @@ export default function Home() {
 
     let mainCtx: gsap.Context | null = null;
 
+    const getWords = () =>
+      headlineRef.current
+        ? Array.from(
+            headlineRef.current.querySelectorAll<HTMLElement>(".h1-word")
+          )
+        : [];
+
     const preHideCtx = gsap.context(() => {
       if (listRef.current) {
         const items = Array.from(listRef.current.children) as HTMLElement[];
         gsap.set(items, { autoAlpha: 0, y: prefersReduced ? 0 : 30 });
       }
       if (typingRef.current) typingRef.current.textContent = "";
-      if (loopRef.current) loopRef.current.textContent = "";
+
+      const words = getWords();
+      if (words.length) {
+        gsap.set(words, { autoAlpha: 0, yPercent: prefersReduced ? 0 : 110 });
+      }
+      if (ctaRef.current) {
+        gsap.set(ctaRef.current, { autoAlpha: 0, y: prefersReduced ? 0 : 16 });
+      }
     });
+
+    const revealHeadline = () => {
+      const words = getWords();
+      const tl = gsap.timeline();
+
+      if (words.length) {
+        tl.to(words, {
+          autoAlpha: 1,
+          yPercent: 0,
+          duration: D(0.7),
+          stagger: D(0.07),
+          ease: "power3.out",
+        });
+      }
+
+      if (ctaRef.current) {
+        tl.to(
+          ctaRef.current,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: D(0.6),
+            ease: "power2.out",
+          },
+          words.length ? ">-0.2" : 0
+        );
+      }
+    };
 
     const startMain = () => {
       if (mainCtx) return;
 
       mainCtx = gsap.context(() => {
-        if (typingRef.current) {
-          gsap.to(typingRef.current, {
-            text:
-              "AI automation for UK renewable asset managers and O&M teams — reporting, monitoring and admin handled in minutes, not days.",
-            duration: D(5),
-            ease: "none",
-          });
-        }
-
-        if (loopRef.current) {
-          const el = loopRef.current;
-          const words = ["Reporting", "Monitoring", "Operations", "Admin"];
-          const loopTl = gsap.timeline({ repeat: -1, repeatDelay: D(0.8) });
-
-          words.forEach((word) => {
-            const obj = { i: word.length };
-
-            loopTl.to(el, {
-              text: word,
-              duration: D(Math.max(0.8, word.length * 0.2)),
-              ease: "none",
-            });
-
-            loopTl.to({}, { duration: D(2) });
-
-            loopTl.set(obj, { i: word.length });
-            loopTl.to(obj, {
-              i: 0,
-              duration: D(word.length * 0.08 + 0.2),
-              ease: "none",
-              onUpdate: () => {
-                const n = Math.max(0, Math.floor(obj.i));
-                el.textContent = word.slice(0, n);
-              },
-            });
-
-            loopTl.set(el, { text: "" });
-          });
-        }
-
         if (listRef.current) {
           const items = Array.from(listRef.current.children) as HTMLElement[];
           gsap.to(items, {
@@ -91,7 +94,19 @@ export default function Home() {
             ease: "power2.out",
           });
         }
-      }, [typingRef, loopRef, listRef]);
+
+        if (typingRef.current) {
+          gsap.to(typingRef.current, {
+            text:
+              "AI automation for UK renewable asset managers and O&M teams — reporting, monitoring and admin handled in minutes, not days.",
+            duration: D(3.5),
+            ease: "none",
+            onComplete: revealHeadline,
+          });
+        } else {
+          revealHeadline();
+        }
+      }, [typingRef, listRef, headlineRef, ctaRef]);
     };
 
     const bubblesCtx = gsap.context(() => {
@@ -144,7 +159,8 @@ export default function Home() {
         bubblesRootRef={bubblesRootRef}
         listRef={listRef}
         typingRef={typingRef}
-        loopRef={loopRef}
+        headlineRef={headlineRef}
+        ctaRef={ctaRef}
       />
 
       <section id="services" className="min-h-screen flex items-center justify-center snap-start bg-background text-foreground py-20">
