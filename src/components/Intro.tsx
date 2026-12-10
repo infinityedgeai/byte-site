@@ -3,6 +3,7 @@
 import React, { RefObject, useState, useEffect } from "react";
 import { FileText, Palette, Monitor, Bug, Upload } from "lucide-react";
 import Link from "next/link";
+import LatestArticles from "./LatestArticles";
 
 interface IntroProps {
   bubblesRootRef: RefObject<HTMLDivElement | null>;
@@ -141,6 +142,9 @@ export default function Intro({
               </Link>
             </div>
           </div>
+
+          <LatestArticles />
+
         </main>
       </div>
     </section>
