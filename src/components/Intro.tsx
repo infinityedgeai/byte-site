@@ -8,14 +8,18 @@ interface IntroProps {
   bubblesRootRef: RefObject<HTMLDivElement | null>;
   listRef: RefObject<HTMLUListElement | null>;
   typingRef: RefObject<HTMLLIElement | null>;
-  loopRef: RefObject<HTMLLIElement | null>;
+  headlineRef: RefObject<HTMLHeadingElement | null>;
+  ctaRef: RefObject<HTMLDivElement | null>;
 }
+
+const HEADLINE = "Scale your energy portfolio without scaling headcount.";
 
 export default function Intro({
   bubblesRootRef,
   listRef,
   typingRef,
-  loopRef,
+  headlineRef,
+  ctaRef,
 }: IntroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -110,32 +114,27 @@ export default function Intro({
             ref={listRef}
             className="font-mono list-inside text-sm/6 text-center sm:text-left max-w-3xl mx-auto sm:mx-0"
           >
-            <li className="mb-5 tracking-[0.3em] uppercase">
-              <span className="text-primary font-bold">AI automation</span> for renewable operations.
-            </li>
-
             <li
               ref={typingRef}
               className="font-sans mb-2 tracking-[-.01em] relative after:content-[''] after:inline-block after:w-[1px] after:h-[1em] after:align-[-0.2em] after:ml-1 after:bg-current after:animate-pulse"
               style={{ whiteSpace: "pre-wrap" }}
             />
-
-            <li
-              ref={loopRef}
-              className="mb-2 tracking-[-.01em] relative after:content-[''] after:inline-block after:w-[1px] after:h-[1em] after:align-[-0.2em] after:ml-1 after:bg-current after:animate-pulse"
-              style={{ whiteSpace: "pre-wrap" }}
-            />
           </ul>
 
           <div className="mt-8 max-w-3xl">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.06em] leading-[0.95] text-foreground">
-              Scale your energy portfolio without scaling headcount.
+            <h1
+              ref={headlineRef}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.06em] leading-[0.95] text-foreground"
+            >
+              {HEADLINE.split(" ").map((word, i) => (
+                <React.Fragment key={`${word}-${i}`}>
+                  <span className="inline-block overflow-hidden align-bottom pb-[0.1em]">
+                    <span className="h1-word inline-block">{word}</span>
+                  </span>{" "}
+                </React.Fragment>
+              ))}
             </h1>
-            <p className="mt-5 text-lg text-foreground/80 leading-relaxed max-w-2xl">
-              AI automation for UK renewable asset managers and O&M teams — reporting,
-              monitoring and admin handled in minutes, not days.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div ref={ctaRef} className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="#contact"
                 className="inline-block px-6 py-3 bg-primary text-background font-semibold rounded-lg hover:bg-primary/80 transition-colors"
